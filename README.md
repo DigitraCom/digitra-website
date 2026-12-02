@@ -11,8 +11,7 @@ The previous Gatsby site was mirrored into this repo first (see the first commit
 ```
 public/                 # deploy this directory as-is
   index.html            # the notice (pt + en, self-contained CSS/JS)
-  404.html              # same page, served by Pages for unknown paths
-  _redirects            # every URL of the old site -> / (301)
+  404.html              # same page, served for unknown paths (old URLs now 404)
   logo.svg, flags/, fonts/ (Poppins), icons/, favicon, manifest
   robots.txt, sitemap.xml
 scripts/                # tools used to mirror the old Gatsby site (historical)
@@ -31,7 +30,7 @@ scripts/                # tools used to mirror the old Gatsby site (historical)
 
 ```sh
 cd public && python3 -m http.server 8000
-# open http://localhost:8000  (redirects in _redirects only apply on Cloudflare Pages)
+# open http://localhost:8000
 ```
 
 ## Deploy to Cloudflare Pages
