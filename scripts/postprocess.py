@@ -5,6 +5,7 @@ Usage: python3 -I scripts/postprocess.py [public_dir]
 
 - Decodes Cloudflare Email Obfuscation back to plain mailto: links / text.
 - Removes the email-decode.min.js script tag.
+- Removes the Cloudflare Web Analytics beacon injected by the zone.
 - Creates /404.html (what Cloudflare Pages serves for missing paths).
 """
 import os
@@ -22,6 +23,7 @@ def cf_decode(hexstr):
 
 def fix(html):
     html = re.sub(r'<script[^>]*src="/cdn-cgi/scripts/[^"]*email-decode[^"]*"[^>]*></script>', "", html)
+    html = re.sub(r'<script[^>]*static\.cloudflareinsights\.com[^>]*></script>', "", html)
     html = re.sub(r'<span class="__cf_email__" data-cfemail="([0-9a-f]+)">[^<]*</span>',
                   lambda m: cf_decode(m.group(1)), html)
     html = re.sub(r'href="/cdn-cgi/l/email-protection#([0-9a-f]+)"',

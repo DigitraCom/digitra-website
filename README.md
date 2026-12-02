@@ -23,6 +23,8 @@ mirror-report.json      # URLs that redirected or 404'd during the last mirror
   the original types and the `/cdn-cgi/.../rocket-loader.min.js` tag removed.
 - **Email Obfuscation** removed: `/cdn-cgi/l/email-protection#…` links and
   `[email protected]` spans decoded back to plain `mailto:` links, and `email-decode.min.js` removed.
+- **Cloudflare Web Analytics** beacon (`static.cloudflareinsights.com`) removed; enable
+  Web Analytics on the Pages project instead if you want it.
 - `404/index.html` copied to `404.html`.
 
 Nothing else is modified. JS bundles, page-data JSON and images are byte-for-byte copies.
