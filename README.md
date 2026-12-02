@@ -1,6 +1,6 @@
 # digitra.com — shutdown notice
 
-Static site for https://digitra.com, hosted on Cloudflare Pages. It holds one page: the notice
+Static site for https://digitra.com, hosted on GitHub Pages. It holds one page: the notice
 that Digitra.com has ended its operations, in Portuguese (default) and English.
 
 The previous Gatsby site was mirrored into this repo first (see the first commits and
@@ -33,10 +33,11 @@ cd public && python3 -m http.server 8000
 # open http://localhost:8000
 ```
 
-## Deploy to Cloudflare Pages
+## Deploy to GitHub Pages
 
-```sh
-npx wrangler pages deploy public --project-name digitra-website
-```
+`.github/workflows/pages.yml` publishes `public/` on every push to `main` (or run it by hand
+from the Actions tab). In **Settings -> Pages**, the source must be **GitHub Actions**, and the
+custom domain is set there too (a `CNAME` file is ignored by Actions deploys).
 
-Or connect the git repo in the Pages dashboard with no build command and output directory `public`.
+DNS: `CNAME` record for the custom domain -> `<org>.github.io`, DNS only (not proxied).
+Tick **Enforce HTTPS** once GitHub has issued the certificate.
