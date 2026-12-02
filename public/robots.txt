@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://www.digitra.com/sitemap-index.xml
-Host: https://www.digitra.com
+Sitemap: https://digitra.com/sitemap.xml
