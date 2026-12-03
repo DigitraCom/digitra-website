@@ -12,6 +12,8 @@ The previous Gatsby site was mirrored into this repo first (see the first commit
 public/                 # deploy this directory as-is
   index.html            # the notice (pt + en, self-contained CSS/JS)
   404.html              # same page, served for unknown paths (old URLs now 404)
+  pt/article/digitra-anuncia-encerramento-.../index.html
+                        # old shutdown announcement -> / (client-side redirect)
   logo.svg, flags/, fonts/ (Poppins), icons/, favicon, manifest
   robots.txt, sitemap.xml
 scripts/                # tools used to mirror the old Gatsby site (historical)
